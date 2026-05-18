@@ -6,14 +6,11 @@ import {
   TabTriggerSlotProps,
   TabListProps,
 } from 'expo-router/ui';
-import { SymbolView } from 'expo-symbols';
 import React from 'react';
-import { Pressable, useColorScheme, View, StyleSheet } from 'react-native';
+import { Pressable, useColorScheme, View, StyleSheet, useWindowDimensions } from 'react-native';
 
-import { ExternalLink } from './external-link';
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
-
 import { Colors, MaxContentWidth, Spacing } from '@/constants/theme';
 
 export default function AppTabs() {
@@ -23,10 +20,10 @@ export default function AppTabs() {
       <TabList asChild>
         <CustomTabList>
           <TabTrigger name="home" href="/" asChild>
-            <TabButton>Home</TabButton>
+            <TabButton>Tasks</TabButton>
           </TabTrigger>
           <TabTrigger name="explore" href="/explore" asChild>
-            <TabButton>Explore</TabButton>
+            <TabButton>Analytics</TabButton>
           </TabTrigger>
         </CustomTabList>
       </TabList>
@@ -40,7 +37,7 @@ export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps
       <ThemedView
         type={isFocused ? 'backgroundSelected' : 'backgroundElement'}
         style={styles.tabButtonView}>
-        <ThemedText type="small" themeColor={isFocused ? 'text' : 'textSecondary'}>
+        <ThemedText type="small" style={isFocused ? styles.tabButtonTextActive : undefined} themeColor={isFocused ? 'text' : 'textSecondary'}>
           {children}
         </ThemedText>
       </ThemedView>
@@ -49,28 +46,33 @@ export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps
 }
 
 export function CustomTabList(props: TabListProps) {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'unspecified' ? 'light' : scheme];
+  const { width } = useWindowDimensions();
+  const isMobile = width < 600;
 
   return (
-    <View {...props} style={styles.tabListContainer}>
-      <ThemedView type="backgroundElement" style={styles.innerContainer}>
-        <ThemedText type="smallBold" style={styles.brandText}>
-          Expo Starter
-        </ThemedText>
+    <View 
+      {...props} 
+      style={[
+        styles.tabListContainer,
+        isMobile ? styles.tabListContainerMobile : styles.tabListContainerDesktop
+      ]}
+    >
+      <ThemedView 
+        type="backgroundElement" 
+        style={[
+          styles.innerContainer,
+          isMobile && styles.innerContainerMobile
+        ]}
+      >
+        {!isMobile && (
+          <ThemedText type="smallBold" style={styles.brandText}>
+            AuraTask
+          </ThemedText>
+        )}
 
-        {props.children}
-
-        <ExternalLink href="https://docs.expo.dev" asChild>
-          <Pressable style={styles.externalPressable}>
-            <ThemedText type="link">Docs</ThemedText>
-            <SymbolView
-              tintColor={colors.text}
-              name={{ ios: 'arrow.up.right.square', web: 'link' }}
-              size={12}
-            />
-          </Pressable>
-        </ExternalLink>
+        <View style={isMobile ? styles.tabsRowMobile : styles.tabsRowDesktop}>
+          {props.children}
+        </View>
       </ThemedView>
     </View>
   );
@@ -78,12 +80,24 @@ export function CustomTabList(props: TabListProps) {
 
 const styles = StyleSheet.create({
   tabListContainer: {
-    position: 'absolute',
     width: '100%',
     padding: Spacing.three,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
+    zIndex: 1000,
+  },
+  tabListContainerDesktop: {
+    position: 'relative', // Pushes content down naturally so nothing is covered on desktop!
+  },
+  tabListContainerMobile: {
+    position: 'fixed', // Sticky bottom navigation on mobile!
+    bottom: 0,
+    left: 0,
+    right: 0,
+    paddingTop: Spacing.two,
+    paddingBottom: Spacing.four, // Account for mobile browser home indicators
+    backgroundColor: 'transparent',
   },
   innerContainer: {
     paddingVertical: Spacing.two,
@@ -94,6 +108,19 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     gap: Spacing.two,
     maxWidth: MaxContentWidth,
+    borderWidth: 1,
+    borderColor: '#00000008',
+  },
+  innerContainerMobile: {
+    paddingHorizontal: Spacing.three,
+    borderRadius: Spacing.four,
+    justifyContent: 'center',
+    // Premium shadow for mobile bottom bar
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 8,
   },
   brandText: {
     marginRight: 'auto',
@@ -102,15 +129,24 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   tabButtonView: {
-    paddingVertical: Spacing.one,
-    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.four,
     borderRadius: Spacing.three,
-  },
-  externalPressable: {
-    flexDirection: 'row',
-    justifyContent: 'center',
+    minWidth: 80,
     alignItems: 'center',
-    gap: Spacing.one,
-    marginLeft: Spacing.three,
+    justifyContent: 'center',
+  },
+  tabButtonTextActive: {
+    fontWeight: '800',
+  },
+  tabsRowDesktop: {
+    flexDirection: 'row',
+    gap: Spacing.two,
+  },
+  tabsRowMobile: {
+    flexDirection: 'row',
+    flex: 1,
+    justifyContent: 'space-around',
+    gap: Spacing.two,
   },
 });
