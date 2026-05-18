@@ -1,56 +1,113 @@
-# Welcome to your Expo app 👋
+# AuraTask 🔮✨ — Premium Universal Productivity Portal
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A universal, premium task management application designed for **Web, iOS, and Android**. Built with **React Native, Expo, and TypeScript**, AuraTask delivers a visually stunning productivity space wrapped in glassmorphism aesthetics, harmonious color palettes, fluid micro-animations, and dynamic data diagnostics.
 
-## Get started
+---
 
-1. Install dependencies
+## 🌟 Visual Philosophy & Premium Aesthetics
 
-   ```bash
-   npm install
-   ```
+AuraTask is designed to provide an interface that feels responsive, responsive, and beautifully alive:
+*   **Glassmorphic Design:** Translucent UI elements with subtle borders (`#6366F125` Indigo borders) and gradients that blend elegantly into dark and light backgrounds.
+*   **Aura Themes:** Deep Indigo, Pink, Emerald, Amber, and Purple tailored color tokens providing rich visual indicators for tasks and priority states.
+*   **Micro-Animations:** Fluid layout transitions powered by **React Native Reanimated** and haptic-aligned interaction states.
+*   **Universal Tabbed Layout:** Adaptive navigation using platform-specific tab containers—desktop-side layout for large web viewports and sticky tab bars for mobile browsers.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Key Features
 
-In the output, you'll find options to open the app in a
+### 1. Daily Task Capture Hub
+*   **Dynamic Search & Sorting:** Live search filtering and custom sort options (by **Due Date**, **Priority**, or **Creation Time**).
+*   **Horizontal Filter Pills:** Scrollable categories allowing quick focus on `All`, `Active`, `Completed`, `High Priority`, or `Overdue` tasks.
+*   **Rich Subtask Management:** Tasks support checklist steps with auto-completing parent tasks when all subtasks are checked.
+*   **Dynamic Drawer Modal:** Capture and Edit tasks in a beautiful drawer panel that centers as a card popup on desktop viewports and slides up as a bottom sheet on mobile devices.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### 2. Aura Diagnostics (Analytics)
+*   **Zen Productivity Meter:** Automatically calculates and displays your "Productivity Level" based on active and completed task saturations.
+*   **Interactive Grid Stats:** Real-time feedback for **Total Tasks**, **Completed**, **Active**, and **Overdue** tasks.
+*   **Category Breakdowns:** Progress-bar breakdowns showing the task saturation percentage across different workspace sectors.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 3. Category Synthesizer & Decimator
+*   **Sector Synthesis:** Dynamically establish custom workspace sectors/categories with fully customizable names, color dots, and iconic glyph selections.
+*   **Sector Decimator:** Allows deletion of custom-created sectors while preserving permanent core sectors (Work, Personal, Wellness) for system integrity.
 
-## Get a fresh project
+### 4. Local-First Cache Persistence
+*   **AsyncStorage Sync:** Seamless offline availability. Your tasks, custom sectors, and configuration values persist securely across sessions using `@react-native-async-storage/async-storage`.
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
+## 📱 Mobile-First Responsive Architecture
+
+AuraTask features a customized responsive design that perfectly scales across different screen form factors (from small viewports $< 600\text{px}$ up to large desktop screens):
+*   **Horizontal Scrolling Bounds:** Pill selection ScrollViews are wrapped in hidden overflow layout boxes (`overflow: 'hidden'`) to ensure scrollbars never overlap adjacent filter buttons or clip.
+*   **Adaptive Padding & Typography:** Dynamically adapts cards, margins, paddings, and header sizes based on screen width via `useWindowDimensions`.
+*   **Desktop Centering:** Sections are constrained to a clean maximum width of `800px` and centered on desktop screens, preventing visual stretching on wide displays.
+*   **Responsive Modals:** The Create/Edit task popup acts as a centered, card-style desktop modal and switches dynamically to an optimized slide-up bottom drawer on mobile screen heights.
+
+---
+
+## 🛠️ Project Structure
+
+The project has a modular layout with typescript compilation and path alias mapping (`@/*`):
+
+```text
+├── assets/                     # Splash images, favicon, icons, and logo-glow
+├── src/
+│   ├── app/                    # File-based routing pages
+│   │   ├── _layout.tsx         # Main layout wrapper, provider and splash loader
+│   │   ├── index.tsx           # Tasks captures and listings Screen
+│   │   └── explore.tsx         # Analytics and settings Screen
+│   ├── components/             # Reusable UI widgets and custom layout tabs
+│   │   ├── app-tabs.web.tsx    # Responsive sticky bottom navigation for web
+│   │   ├── app-tabs.tsx        # Bottom tab bar navigation for native iOS/Android
+│   │   ├── themed-view.tsx     # Custom themed background container
+│   │   ├── themed-text.tsx     # Custom typographies (displays, headers, code)
+│   │   └── animated-icon.tsx   # Custom micro-animations & splash screen overlays
+│   ├── context/
+│   │   └── todo-context.tsx    # Global state management and AsyncStorage cache sync
+│   ├── constants/
+│   │   └── theme.ts            # Harmonious color tokens and spacing metrics
+│   └── hooks/
+│       ├── use-theme.ts        # Dark/light mode theme provider hook
+│       └── use-color-scheme.ts # Color-scheme mode detector
+├── package.json                # Dependency packages and run scripts
+└── tsconfig.json               # Path alias and compilation configs
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-### Other setup steps
+## 🏁 Getting Started
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### 1. Clone & Install Dependencies
+First, clone this repository and install the standard dependencies:
+```bash
+git clone https://github.com/bilawalHussain5646/todo-mobile-app.git
+cd todo-mobile-app
+npm install
+```
 
-## Learn more
+### 2. Start Development Server
+Run the local dev server (Expo Go/Web):
+```bash
+npm run start
+```
+*   Press **`w`** to open the app in your Web Browser.
+*   Press **`a`** to open in Android Emulator.
+*   Press **`i`** to open in iOS Simulator.
 
-To learn more about developing your project with Expo, look at the following resources:
+### 3. Verification & Lints
+To check for typescript or coding standards:
+```bash
+# Verify TypeScript compilation with no errors
+npx tsc --noEmit
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# Run project lints
+npm run lint
+```
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 4. Build for Production
+To export and package the optimized static production bundle:
+```bash
+npx expo export
+```
+The output will be placed in the `/dist` directory, fully optimized and ready for deployment.
